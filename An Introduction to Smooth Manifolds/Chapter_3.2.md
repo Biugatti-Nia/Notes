@@ -74,3 +74,25 @@ Thus, $dF_p$ is represented in coordinate basis by the Jacobian matrix of $F$.
 
 ### Change of Coordinates
 
+Suppose $(U,\varphi)$ and $(V,\psi)$ are two smooth charts on $M$ both containing $p$, 
+Write $\psi\circ\varphi^{-1}$ in the following notation: 
+$$
+\psi\circ\varphi^{-1}(x)=(\tilde{x}^1(x),\dots,\tilde{x}^n(x)).
+$$
+where $\tilde{x}^i$ is a coordinate function whose domain is $U\cap V$ (but we think of $x$ as a point in  $\varphi(U\cap V)$ ).
+Then the differential $d(\psi\circ\varphi^{-1})_{\varphi(p)}$ can be written:
+$$
+d(\psi\circ\varphi^{-1})_{\varphi(p)}\left(\left.\frac{\partial}{\partial x^i}\right|_{\varphi(p)}\right)=\frac{\partial \tilde{x}^j}{\partial x^i}(\varphi(p))\left.\frac{\partial}{\partial \tilde{x}^j}\right|_{\psi(p)}.
+$$
+Therefore,
+$$
+\begin{align*}
+\left.\frac{\partial}{\partial x^i}\right|_p&=(d\psi^{-1})_{\psi(p)} \circ d(\psi\circ\varphi^{-1})_{\varphi(p)}\left(\left.\frac{\partial}{\partial x^i}\right|_{\varphi(p)}\right)\\
+&=(d\psi^{-1})_{\psi(p)}\left(\frac{\partial \tilde{x}^j}{\partial x^i}(\varphi(p))\left.\frac{\partial}{\partial \tilde{x}^j}\right|_{\psi(p)} \right)\\
+&=\frac{\partial \tilde{x}^j}{\partial x^i}(\varphi(p)) \left.\frac{\partial}{\partial \tilde{x}^j}\right|_p
+\end{align*}
+$$
+(This formula looks exactly the same as the chain rule for partial derivatives in $\mathbb{R}^n$)
+
+
+ 
