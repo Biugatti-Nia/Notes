@@ -22,13 +22,13 @@ $$
 
 where $\hat{f}=f\circ\varphi^{-1}$ is the coordinate representation of $f$, and $\hat{p}=(p^1,\dots,p^n)=\varphi(p)$ is the coordinate representation of $p$.
 
-**Definition 3.1.** The vectors $\partial/\partial x^i|_p$ are called the *coordinate vectors at $p$* associated with the given coordinates on $\mathbb{R}^n$.
+**Definition 3.17.** The vectors $\partial/\partial x^i|_p$ are called the *coordinate vectors at $p$* associated with the given coordinates on $\mathbb{R}^n$.
 
 When $M$ is a smooth manifold with boundary and $p\in\partial M$, the only change that needs to be made is to substitute $\mathbb{H}^n$ for $\mathbb{R}^n$. The $n$-th coordinate vector $\partial/\partial x^n|_p$ should be interpreted as a one-sided derivative in this case.
 
-**Proposition 3.2.** Let $M$ be a smooth manifold with or without boundary, and $p\in M$. Then $T_pM$ is an $n$-dimensional vector space, and for any smooth chart $(U,(x^i))$ containing $p$, the coordinate vectors $\partial/\partial x^1|_p,\dots,\partial/\partial x^n|_p$ form a basis for $T_pM$.
+**Proposition 3.18.** Let $M$ be a smooth manifold with or without boundary, and $p\in M$. Then $T_pM$ is an $n$-dimensional vector space, and for any smooth chart $(U,(x^i))$ containing $p$, the coordinate vectors $\partial/\partial x^1|_p,\dots,\partial/\partial x^n|_p$ form a basis for $T_pM$.
 
-**Definition 3.3.** The ordered basis $(\partial/\partial x^i|_p)$ is called a *coordinate basis for $T_pM$*, and the numbers $(v^1,\dots,v^n)$ are called the *components of $v$* with respect to the coordinate basis.
+**Definition 3.19.** The ordered basis $(\partial/\partial x^i|_p)$ is called a *coordinate basis for $T_pM$*, and the numbers $(v^1,\dots,v^n)$ are called the *components of $v$* with respect to the coordinate basis.
 
 ### The Differentials in Coordinates
 
@@ -93,6 +93,44 @@ $$
 \end{align*}
 $$
 (This formula looks exactly the same as the chain rule for partial derivatives in $\mathbb{R}^n$)
+
+### Tangent Bundles
+
+
+**Definition 3.20.** Given a smooth manifold $M$ with or without boundary, we define the *tangent bundle of $M$* , denoted by $TM$, to be the union of the tangent spaces at all points of $M$:
+$$
+TM=\coprod_{p\in M} T_pM.
+$$
+The  tangent bundle comes with a *projection map* $\pi:TM\to M$ s.t. $\pi(p,v)=p$.
+Ex. $$T\mathbb{R}^n=\coprod_{a\in \mathbb{R}^n}\cong \mathbb{R}^n\times\mathbb{R}^n$$
+
+ **Proposition 3.21.** For any smooth n-manifold $M$, the tangent bundle $TM$ has a natural topology and smooth structure that make it into a 2n-dimensional smooth manifold. With respect to this structure, the projection map $\pi:TM\to M$ is smooth.
+*Proof.*  Given any smooth chart $(U,\varphi)$ for $M$, note that $\pi^{-1}(U)\subset TM$ is the set of all tangent vectors to $M$ at all points of $U$. Let $(x^1,x^2,\dots,x^n)$ denote the coordinate functions of $\varphi$, and define a map $\tilde{\varphi}: \pi^{-1}(U)\to \mathbb{R}^{2n}$ by
+$$
+\tilde{\varphi}\left(v^i \left.\frac{\partial}{\partial x^i}\right|_p\right)=(x^1(p),\dots,x^n(p),v^1,\dots,v^n).
+$$
+Then it is a bijection onto its image.
+Now suppose we are given two smooth charts $(U,\varphi)$ and $(V,\psi)$ for $M$, and let $(\pi^{-1}(U),\tilde{\varphi})$ and  $(\pi^{-1}(V),\tilde{\psi})$ be the corresponding charts on $TM$. Then the transition map 
+$$
+\tilde{\psi}\circ\tilde{\varphi}^{-1}(x^1,x^2,\dots,x^n,v^1,v^2,\dots,v^n)=(\tilde{x^1}(x),\dots,\tilde{x^n}(x),\frac{\partial \tilde{x}^1}{\partial x^j}(x)v^j,\dots,\frac{\partial \tilde{x}^n}{\partial x^j}(x)v^j).
+$$
+is smooth. 
+Choosing a countable cover $\{U_i\}$ if $M$ by smooth coordinate domains, we obtain a countable cover of $TM$ by coordinate domains $\{\pi^{-1}(U_i)\}$ satisfying all the conditions of *the smooth chart lemma*. 
+To see that $\pi$ is smooth, note that with respect to charts $(U,\varphi)$ for $M$ and $(\pi^-1(U),\tilde{\varphi})$ for $TM$, its coordinate representation is $\pi(x,v)=x$.  $\square$
+
+**Definition 3.21.**  The coordinates $(x^i,v^i)$ given above are called *natural coordinates on $TM$*.
+
+**Proposition 3.22.** If $M$ is a smooth n-manifold with or without boundary, and $M$ can be covered by a single chart, then $TM$ is diffeomorphic to $M\times \mathbb{R}^n$.
+
+**Definition 3.23.** Let $F: M\to N$ be a smooth map, by putting all the differentials if $F$ at all points of $M$, we obtain a globally defined map between tangent bundles, called the *global differential* or *global tangent map* and denoted by $dF:TM\to TN$.
+
+**Proposition 3.24.** If $F:M\to N$ is a smooth map, then its global differential $dF:TM\to TN$ is a smooth map.
+
+**Corollary 3.25(Properties of the Global Differential).** Suppose $F:M\to N$ and $G:N\to P$ are smooth maps.
+- (a) $d(G\circ F)=dG\circ dF$.
+- (b) $d(Id_M)=Id_{TM}$.
+- (c) If $F$ is a diffeomorphism, then $dF:TM\to TN$ is also a diffeomorphism, and $(dF)^{-1}=d(F^{-1})$.
+
 
 
  
