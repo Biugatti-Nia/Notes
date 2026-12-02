@@ -32,7 +32,7 @@ When $M$ is a smooth manifold with boundary and $p\in\partial M$, the only chang
 
 ### The Differentials in Coordinates
 
-Consider the special case of a smooth map $F\colon U\to V$, where $U\subset\mathbb{R}^n$ and $V\subset\mathbb{R}^m$ open. For any $p\in U$, determine the matrix of $dF_p\colon T_p\mathbb{R}^n\to T_{F(p)}\mathbb{R}^m$ in terms of the standard bases.(We cokpute by chain rule.)
+Consider the special case of a smooth map $F\colon U\to V$, where $U\subset\mathbb{R}^n$ and $V\subset\mathbb{R}^m$ open. For any $p\in U$, determine the matrix of $dF_p\colon T_p\mathbb{R}^n\to T_{F(p)}\mathbb{R}^m$ in terms of the standard bases.(We compute by chain rule.)
 
 $$
 \begin{aligned}
@@ -94,7 +94,7 @@ $$
 $$
 (This formula looks exactly the same as the chain rule for partial derivatives in $\mathbb{R}^n$)
 
-### Tangent Bundles
+## Tangent Bundles
 
 
 **Definition 3.20.** Given a smooth manifold $M$ with or without boundary, we define the *tangent bundle of $M$* , denoted by $TM$, to be the union of the tangent spaces at all points of $M$:
@@ -132,5 +132,48 @@ To see that $\pi$ is smooth, note that with respect to charts $(U,\varphi)$ for 
 - (c) If $F$ is a diffeomorphism, then $dF:TM\to TN$ is also a diffeomorphism, and $(dF)^{-1}=d(F^{-1})$.
 
 
+## Velocity Vectors of Curves
 
- 
+**Definition 3.26.** If $M$ is a smooth manifold with or without boundary, we define a *curve in $M$* to be a continuous map $\gamma:J\to M$, where $J\subseteq \mathbb{R}$ is an interval.
+
+**Definition 3.27.** Given $\gamma:J\to M$ and $t_0\in J$ we define *velocity of $\gamma$ at $t_0$*, denoted by $\gamma'(t_0)$, to be the vector 
+$$
+\gamma'(t_0)=d\gamma\left(\left.\frac{d}{dt}\right|_{t_0}\right)\in T_{\gamma(t_0)}M,
+$$
+where $d/dt|_{t_0}$ is the standard coordinate basis in $T_{t_0}\mathbb{R}$.
+This tangent vector acts on the functions by
+$$
+\gamma'(t_0)f=d\gamma\left(\left.\frac{d}{dt}\right|_{t_0}\right)f=\left.\frac{d}{dt}\right|_{t_0}(f \circ \gamma)=(f \circ \gamma)'(t_0).
+$$
+
+Now let $(U,\varphi)$ ba a smooth chat with coordinate functions $(x^i)$. If $\gamma(t_0) \in U$, we can write the coordinate representation $(\gamma^1(t),\dots,\gamma^n(t))$ and then the coordinate formula for the differential yields
+$$
+\gamma'(t_0)=\frac{d\gamma^i}{dt}(t_0)\left.\frac{\partial}{\partial x^i}\right|_{\gamma(t_0)}
+$$
+
+**Proposition 3.28.** Suppose $M$ is a smooth manifold with or without boundary and $p\in M$. Every $v\in T_pM$ is the velocity of some smooth curve in $M$.
+*Proof.* First suppose that $p\in \mathrm{Int}M$ . Let $(U,\varphi)$ be a smooth chart centred art $p$, and write $v=v^i\partial/\partial x^i|_p$ in terms of the coordinate basis.
+For sufficiently small $\varepsilon >0$, let $\gamma:(-\varepsilon,\varepsilon)\to U$ be the curve whose coordinate representation is
+$$
+\gamma(t)=(tv^1,\dots,tv^n).
+$$
+Then this is a smooth curve with $\gamma(0)=p$, and that $\gamma'(0)=v^i\partial/\partial x^i|_p=v$.
+Now suppose $p\in \partial M$. Let $(U,\varphi)$ be a smooth boundary chart centred at $p$, and write $v=v^1\partial/\partial x^i|_p$.  Now we can restrict the domain of $\gamma$: if $v^n=0$, we define $\gamma:(-\varepsilon,\varepsilon)\to U$; if $v^n>0$, we let the domain be $[0,\varepsilon)$; and if $v^n<0, we let it be $(-\varepsilon,0]$. In each case, $\gamma$ is a smooth curve in $M$ with $\gamma(0)=p$ and $\gamma'(0)=v$. $\square$
+
+**Proposition 3.29(The Velocity of a Composite Curve).** Let $F:M\to N$ be a smooth map, and let $\gamma:J\to M$ be a smooth curve. For any $t_0\in J$, the velocity at $t=t_0$ of the composite curve $F\circ \gamma:J\to N$ is given by
+$$
+(F\circ \gamma)'(t_0)=dF(\gamma'(t_0)).
+$$
+*Proof.* By simple calculation
+$$
+(F\circ \gamma)'(t_0)=d(F\circ \gamma)\left(\left.\frac{d}{dt}\right|_{t_0}\right)=dF\circ d\gamma\left(\left.\frac{d}{dt}\right|_{t_0}\right)=dF(\gamma'(t_0)).
+$$
+
+**Corollary 3.30(Computing the Differential Using a Velocity Vector).** Suppose $F:M\to N$ is a smooth map, $p\in M$ and $v\in T_pM$. Then
+$$
+dF_p(v)=(F\circ \gamma)'(0).
+$$
+for any smooth curve $\gamma:J\to M$ such that $0\in J,\gamma(0)=p$, and $\gamma'(0)=v$.
+
+## Alternative Definitions of the Tangent Space
+
