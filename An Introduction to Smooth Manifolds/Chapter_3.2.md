@@ -209,4 +209,32 @@ This definition is based on the transformation rule for the components of tangen
 One defines a tangent vector at a point $p\in M$ to be a rule that assigns an ordered n-tuple $(v^1,v^2,\dots,v^n)\in \mathbb{R}^n$ to each smooth coordinate chart containing $p$, with the property that the n-tuple assigned to overlapping charts transform according to the transformation rule.
 
 
+## Categories and Functors
+
+some basic definitions of category theory...
+
+**Definition 3.31** A *category* $\mathsf{C}$ consists of the following things:
+- a class $\mathrm{Ob}(\mathsf{C})$, whose elements are called *objects of $\mathsf{C}$*,
+- a class $\mathrm{Hom}(\mathsf{C})$ , whose elements are called *morphisms of $\mathsf{C}$*,
+- for each morphism $f\in \mathrm{Hom}(\mathsf{C})$, two objects $X$,$Y\in \mathrm{Ob}(\mathsf{C})$ called the *source* and *target of $f$*, respectively,
+- for each triple $X$, $Y$, $Z\in \mathrm{Ob}(\mathsf{C})$, a mapping called *composition*: $$\mathrm{Hom}_{\mathsf{C}}(X,Y)\times \mathrm{Hom}_{\mathsf{C}}(Y,Z)\to \mathrm{Hom}_{\mathsf{C}}(X,Z),$$ written $(f,g)\mapsto g\circ f$, where $\mathrm{Hom}_{\mathsf{C}}(X,Y)$ denotes the class of all morphisms with source $X$ and target $Y$.
+The morphisms are required to satisfy the following axioms:
+- (i)Associativity.
+- (ii)Existence of Identities.
+A morphism $f\in \mathrm{Hom}_{\mathsf{C}}(X,Y)$ is called a *isomorphism in $\mathsf{C}$* if there exists a morphism $g \in \mathrm{Hom}_{\mathsf{C}}(Y,X)$ s.t. $f\circ g=\mathrm{Id}_Y$ and $g\circ f=\mathrm{Id}_X$.
+
+**Definition 3.32.** A *pointed set* is an ordered pair $(X,p)$, where $X$ is a set and $p$ is an element of $X$. Other pointed objects such as *pointed topological spaces* or *pointed smooth manifolds* are defined similarly.
+If $(X,p)$ and $(X',p')$ are pointed sets (or topological spaces, etc.), a map $F:X\to X'$ is said to be a *pointed map* if $F(p)=p'$; in this case, we write $F:(X,p)\to(X',p')$.
+
+A category in which both $\mathrm{Ob}(\mathsf{C})$ and $\mathrm{Hom}(\mathsf{C})$ are sets is called a *small category*, and one in which each class of morphisms $\mathrm{Hom}_{\mathsf{C}}(X,Y)$ is a set is called *locally small*. 
+
+**Definition 3.33.** If $\mathsf{C}$ and $\mathsf{D}$ are categories, a *covariant functor from $\mathsf{C}$ to $\mathsf{D}$* is a rule $\mathscr{F}$ that assigns to each object $X\in \mathrm{Ob}(\mathsf{C})$ an object $\mathscr{F}(X)\in \mathrm{Ob}(\mathsf{D})$, and to each morphism $f \in\mathrm{Hom}_{\mathsf{C}}(X,Y)$ a morphism $\mathscr{F}(f) \in\mathrm{Hom}_{\mathsf{D}}(\mathscr{F}(X),\mathscr{F}(Y))$, so that identities and composition are preserved.
+A *contravariant functor from  $\mathsf{C}$ to $\mathsf{D}$* is a rule $\mathscr{F}$ that assigns to each object $X\in \mathrm{Ob}(\mathsf{C})$ an object $\mathscr{F}(X)\in \mathrm{Ob}(\mathsf{D})$, and to each morphism $f \in\mathrm{Hom}_{\mathsf{C}}(X,Y)$ a morphism $\mathscr{F}(f) \in\mathrm{Hom}_{\mathsf{D}}(\mathscr{F}(Y),\mathscr{F}(X))$,such that
+$$
+\mathscr{F}(\mathrm{Id}_X)=\mathrm{Id}_{\mathscr{F}(X)};\quad \mathscr{F}(g\circ h)=\mathscr{F}(h)\circ\mathscr{F}(g).
+$$
+
+
+
+
 
