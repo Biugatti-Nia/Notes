@@ -54,8 +54,8 @@ In other words, the matrix of $dF_p$ is
 
 $$
 \begin{pmatrix}
-\dfrac{\partial F^1}{\partial x^1}(p) & \cdots & \dfrac{\partial F^1}{\partial x^n}(p)\\[2mm]
-\vdots & \ddots & \vdots\\[2mm]
+\dfrac{\partial F^1}{\partial x^1}(p) & \cdots & \dfrac{\partial F^1}{\partial x^n}(p)\\
+\vdots & \ddots & \vdots\\
 \dfrac{\partial F^n}{\partial x^1}(p) & \cdots & \dfrac{\partial F^n}{\partial x^n}(p)
 \end{pmatrix}.
 $$

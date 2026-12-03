@@ -19,7 +19,7 @@
 *Proof.* First consider the special case in which $M$ can be covered by a single chart. Let
 
 $$
-\mathcal{B}:=\bigl\{\,B_r(x)\subseteq\mathbb{R}^n:\ r,x\text{ rational},\ \exists\,r'>r\ \text{s.t.}\ B_{r'}(x)\subseteq\widehat U\,\bigr\}.
+\mathcal{B}:=\{\,B_r(x)\subseteq\mathbb{R}^n:\ r,x\text{ rational},\ \exists\,r'>r\ \text{s.t.}\ B_{r'}(x)\subseteq\widehat U\,\}.
 $$
 
 Then every ball in $\mathcal{B}$ is precompact, and $\mathcal{B}$ is a countable basis.
@@ -48,8 +48,8 @@ Now let $M$ be an arbitrary manifold. Since $M$ is second-countable, it can be c
 *Proof.* Let $(K_j)_{j=1}^{\infty}$ be an exhaustion of $M$ by compact sets. Let
 
 $$
-V_j:=K_{j+1}\setminus\operatorname{int}K_j,\qquad
-W_j:=K_{j+2}\setminus\operatorname{int}K_{j-1}.
+V_j:=K_{j+1}\setminus\mathrm{Int}K_j,\qquad
+W_j:=K_{j+2}\setminus\mathrm{Int}K_{j-1}.
 $$
 
 Then $V_j\subset W_j$.
@@ -175,7 +175,7 @@ $$
 Let $B$ be an open ball centered at $x_0$ such that $B\subseteq\tau^{-1}(W)$. Then
 
 $$
-\eta\circ\tau|_B=\operatorname{Id}_B
+\eta\circ\tau|_B=\mathrm{Id}_B
 \;\Longrightarrow\;
 D\eta(\tau(x))\cdot D\tau(x)=I
 $$
@@ -282,7 +282,7 @@ is smooth iff $F_i=\pi_i\circ F\colon N\to M_i$ is smooth for each $i$.
 
 **Theorem (Diffeomorphism Invariance of Dimension).** A nonempty smooth manifold of dimension $m$ cannot be diffeomorphic to an $n$-manifold unless $m=n$.
 
-**Theorem (Diffeomorphic Invariance of the Boundary).** Suppose $M,N$ are smooth manifolds with boundary, and $F\colon M\to N$ is a diffeomorphism. Then $F(\partial M)=\partial N$, and $F|_{\partial M}$ is a diffeomorphism between $\operatorname{Int}M$ and $\operatorname{Int}N$.
+**Theorem (Diffeomorphic Invariance of the Boundary).** Suppose $M,N$ are smooth manifolds with boundary, and $F\colon M\to N$ is a diffeomorphism. Then $F(\partial M)=\partial N$, and $F|_{\partial M}$ is a diffeomorphism between $\mathrm{Int}M$ and $\mathrm{Int}N$.
 
 ### Partitions of Unity
 
@@ -320,13 +320,13 @@ A function like $h$ is usually called a *cutoff function*.
 
 A function like $H$ is called a *smooth bump function*.
 
-**Definition.** If $f$ is a real-valued or vector-valued function on a topological space $M$, the *support* of $f$, denoted by $\operatorname{supp}f$, is the closure of the set of points where $f$ is nonzero. If $\operatorname{supp}f$ is contained in some set $U\subseteq M$, we say that $f$ is *supported in* $U$. A function $f$ is *compactly supported* if $\operatorname{supp}f$ is a compact set.
+**Definition.** If $f$ is a real-valued or vector-valued function on a topological space $M$, the *support* of $f$, denoted by $\mathrm{supp}f$, is the closure of the set of points where $f$ is nonzero. If $\mathrm{supp}f$ is contained in some set $U\subseteq M$, we say that $f$ is *supported in* $U$. A function $f$ is *compactly supported* if $\mathrm{supp}f$ is a compact set.
 
 **Definition.** Let $\mathcal{X}=(X_\alpha)_{\alpha\in A}$ be an arbitrary open cover of $M$. A *partition of unity subordinate to* $\mathcal{X}$ is an indexed family $(\psi_\alpha)_{\alpha\in A}$ of continuous functions $\psi_\alpha\colon M\to\mathbb{R}$ with the following properties:
 
 - (i) $0\le\psi_\alpha(x)\le 1$ for all $\alpha\in A$ and all $x\in M$;
-- (ii) $\operatorname{supp}\psi_\alpha\subseteq X_\alpha$ for each $\alpha\in A$;
-- (iii) the family of supports $(\operatorname{supp}\psi_\alpha)_{\alpha\in A}$ is locally finite;
+- (ii) $\mathrm{supp}\psi_\alpha\subseteq X_\alpha$ for each $\alpha\in A$;
+- (iii) the family of supports $(\mathrm{supp}\psi_\alpha)_{\alpha\in A}$ is locally finite;
 - (iv) $\sum_{\alpha\in A}\psi_\alpha(x)=1$ for all $x\in M$.
 
 **Definition.** If $M$ is a smooth manifold with or without boundary, a partition of unity is one for which each of the functions $\psi_\alpha$ is smooth.
@@ -353,7 +353,7 @@ H_i\circ\varphi_i, & \text{on } B_i',\\
 \end{cases}
 $$
 
-where $H_i\colon\mathbb{R}^n\to\mathbb{R}$ is a smooth function positive in $B_{r_i}(0)$ and $0$ outside. Then $\operatorname{supp}f_i=\overline{B_i}$.
+where $H_i\colon\mathbb{R}^n\to\mathbb{R}$ is a smooth function positive in $B_{r_i}(0)$ and $0$ outside. Then $\mathrm{supp}f_i=\overline{B_i}$.
 
 Define $f\colon M\to\mathbb{R}$ by
 
@@ -378,7 +378,7 @@ $$
 (and $\psi_\alpha=0$ if there is no $i$ with $\alpha(i)=\alpha$). Then
 
 $$
-\operatorname{supp}\psi_\alpha
+\mathrm{supp}\psi_\alpha
 =\overline{\bigcup_{\alpha(i)=\alpha}B_i}
 =\bigcup_{\alpha(i)=\alpha}\overline{B_i}
 \subseteq X_\alpha,
@@ -388,13 +388,13 @@ so $(\psi_\alpha)_{\alpha\in A}$ is a smooth partition of unity. ∎
 
 #### Applications of Partitions of Unity
 
-**Definition.** A continuous function $\psi\colon M\to\mathbb{R}$ is called a *bump function for $A$ supported in $U$* if $0\le\psi\le 1$ on $M$, $\psi\equiv 1$ on $A$, and $\operatorname{supp}\psi\subseteq U$.
+**Definition.** A continuous function $\psi\colon M\to\mathbb{R}$ is called a *bump function for $A$ supported in $U$* if $0\le\psi\le 1$ on $M$, $\psi\equiv 1$ on $A$, and $\mathrm{supp}\psi\subseteq U$.
 
 **Proposition (Existence of Smooth Bump Functions).** Let $M$ be a smooth manifold with or without boundary. For any closed subset $A\subseteq M$ and any open subset $U$ containing $A$, there exists a smooth bump function for $A$ supported in $U$.
 
 *Proof.* Consider $U_0=U$ and $U_1=M\setminus A$. Then $\{U_0,U_1\}$ is an open cover. Let $\{\psi_0,\psi_1\}$ be a smooth partition of unity subordinate to $\{U_0,U_1\}$. Then $\psi_0$ has the required properties. ∎
 
-**Lemma (Extension Lemma for Smooth Functions).** Suppose $M$ is a smooth manifold with or without boundary, $A\subseteq M$ is a closed set, and $f\colon A\to\mathbb{R}^k$ is a smooth function. For any open subset $U$ containing $A$, there exists a smooth function $\widetilde f\colon M\to\mathbb{R}^k$ such that $\widetilde f|_A=f$ and $\operatorname{supp}\widetilde f\subseteq U$.
+**Lemma (Extension Lemma for Smooth Functions).** Suppose $M$ is a smooth manifold with or without boundary, $A\subseteq M$ is a closed set, and $f\colon A\to\mathbb{R}^k$ is a smooth function. For any open subset $U$ containing $A$, there exists a smooth function $\widetilde f\colon M\to\mathbb{R}^k$ such that $\widetilde f|_A=f$ and $\mathrm{supp}\widetilde f\subseteq U$.
 
 *Proof.* For each $p\in A$, choose a neighborhood $W_p$ and a function $\widetilde f_p\colon W_p\to\mathbb{R}^k$ that agrees with $f$ on $W_p\cap A$. We assume that $W_p\subseteq U$. Then
 
@@ -402,7 +402,7 @@ $$
 \{W_p:p\in A\}\cup\{M\setminus A\}
 $$
 
-is an open cover of $M$. Let $\{\psi_p:p\in A\}\cup\{\psi_1\}$ be a smooth partition of unity subordinate to this cover such that $\operatorname{supp}\psi_p\subseteq W_p$ and $\operatorname{supp}\psi_1\subseteq M\setminus A$. Define
+is an open cover of $M$. Let $\{\psi_p:p\in A\}\cup\{\psi_1\}$ be a smooth partition of unity subordinate to this cover such that $\mathrm{supp}\psi_p\subseteq W_p$ and $\mathrm{supp}\psi_1\subseteq M\setminus A$. Define
 
 $$
 \widetilde f(x)=\sum_{p\in A}\psi_p(x)\widetilde f_p(x).
