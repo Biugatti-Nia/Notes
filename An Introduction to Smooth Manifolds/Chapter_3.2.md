@@ -93,6 +93,10 @@ $$
 \end{align*}
 $$
 (This formula looks exactly the same as the chain rule for partial derivatives in $\mathbb{R}^n$)
+Applying  this to the components of a vector $v=v^i\partial/\partial x^i|_p=\tilde{v}^i\partial/\partial \tilde{x}^i|_p$, we find that the components of $v$ transform by the rule 
+$$
+\tilde{v}^j=v^i\frac{\partial \tilde{x}^j}{\partial x^i}(\varphi(p)).
+$$
 
 ## Tangent Bundles
 
@@ -176,4 +180,33 @@ $$
 for any smooth curve $\gamma:J\to M$ such that $0\in J,\gamma(0)=p$, and $\gamma'(0)=v$.
 
 ## Alternative Definitions of the Tangent Space
+
+### Tangent Vectors as Derivations of the Space of Germs
+
+A *smooth function element* on $M$ is an ordered pair $(f,U)$, where $U$ is an open subset of$M$ anf $f:U\to \mathbb{R}^n$ is a smooth function. Given a point $p\in M$, let us define an equivalence relation on all smooth function elements whose domain contains $p$ by setting $(f,U)\sim (g,V)$ if $f\equiv g$ on some neighborhood of $p$. The equivalence class of a function element $(f,U)$ is called the *germ of $f$ at $p$*. The set of all germs of smooth functions at $p$ is denoted by $C_p^\infty(M)$. 
+It is a real vector space and an associative algebra under the operations
+$$
+\begin{align}
+c[(f,U)]&=[(cf,U)],\\
+[(f,U)]+[(g,V)]&=[(f+g,U\cap V)],\\
+[(f,U)][(g,V)]&=[(fg,U\cap V)].
+\end{align}
+$$
+
+A *derivation of $C_p^\infty(M)$* is a linear map $v:C_p^\infty \to \mathbb{R}$ satisfying the following product rule:
+$$
+v[fg]_p=g(p)v[f]_p+f(p)v[g]_p.
+$$
+Then it is common to define the tangent space to $M$ at $p$ as the vector space $\mathcal{D}_p(M)$ of derivations of $C_p^\infty(M)$. Then $\mathcal{D}_p(M)$ is naturally isomorphic to the tangent space as we have defined it.
+
+### Tangent Vectors as Equivalence Classes of Curves
+
+Suppose $p$ is a point of $M$. Given two smooth curves $\gamma_1:J_1\to M$ and $\gamma_2:J_2\to M$ satisfying $0\in J_i$ and $\gamma_i(0)=p$, we say $\gamma_1\sim\gamma_2$ if $(f\circ \gamma_1)'(0)=(f\circ \gamma_2)'(0)$ for every smooth function $f$ defined in a neighborhood of $p$. Let $\mathcal{V}_pM$ denote the set of equivalence classes. Then the tangent space to $M$ at $p$ is often defined to be the set $\mathcal{V}_pM$.
+
+### Tangent Vectors as Equivalence Classes of n-Tuples
+
+This definition is based on the transformation rule for the components of tangent vectors in coordinates.
+One defines a tangent vector at a point $p\in M$ to be a rule that assigns an ordered n-tuple $(v^1,v^2,\dots,v^n)\in \mathbb{R}^n$ to each smooth coordinate chart containing $p$, with the property that the n-tuple assigned to overlapping charts transform according to the transformation rule.
+
+
 
