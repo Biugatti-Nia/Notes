@@ -235,6 +235,46 @@ $$
 $$
 
 
+## Exercise
+
+### 3-1
+Show that $dF_p:T_pM\to T_{F(p)}N$ is the zero map for each $p\in M$ iff $F$ is constant on each component of $M$.
+Proof:We only need to show that $F$ is constant on domain $U$ of any smooth chart $(U,\varphi)$.
+$$
+dF_p(\left.\frac{\partial}{\partial x^i}\right|_p)
+=\frac{\partial F^j}{\partial x^i}(p)\left.\frac{\partial}{\partial y^j}\right|_{F(p)}=0 \rightarrow \frac{\partial F^j}{\partial x^i}(p)=0 
+\quad \forall i,j
+$$
+
+### 3-2
+Let $M_1,\dots,M_k$ be smooth manifolds, and for each $j$, let $\pi_j\colon M_1\times\cdots\times M_k\to M_j$ be the projection onto the $M_j$ factor. For any point $p=(p_1,\dots,p_k)\in M_1\times\cdots\times M_k$, the map
+
+$$
+\alpha\colon T_p(M_1\times\cdots\times M_k)\to T_{p_1}M_1\oplus\cdots\oplus T_{p_k}M_k
+$$
+
+defined by
+
+$$
+\alpha(v)=(d(\pi_1)_p(v),\dots,d(\pi_k)_p(v))
+$$
+
+is an isomorphism. The same is true when one of the spaces $M_j$ is a smooth manifold with boundary.
+Proof: Follow the definition of isomorphism.
+
+### 3-3
+$T(M\times N)\cong TM\times TN$.
+Proof: Consider the diffeomorphism $dF:T(M\times N)\to TM\times TN$,
+$$
+dF((a,b),(v,w))=((a,v),(b,w)).
+$$
+
+### 3-4
+$T\mathbb{S}^1\cong \mathbb{S}^1\times \mathbb{R}$.
+Proof:
+
+
+
 
 
 
