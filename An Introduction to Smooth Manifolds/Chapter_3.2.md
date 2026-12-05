@@ -242,7 +242,7 @@ Show that $dF_p:T_pM\to T_{F(p)}N$ is the zero map for each $p\in M$ iff $F$ is 
 Proof:We only need to show that $F$ is constant on domain $U$ of any smooth chart $(U,\varphi)$.
 $$
 dF_p(\left.\frac{\partial}{\partial x^i}\right|_p)
-=\frac{\partial F^j}{\partial x^i}(p)\left.\frac{\partial}{\partial y^j}\right|_{F(p)}=0 \rightarrow \frac{\partial F^j}{\partial x^i}(p)=0 
+=\frac{\partial \hat{F}^j}{\partial x^i}(\hat{p})\left.\frac{\partial}{\partial y^j}\right|_{F(p)}=0 \rightarrow \frac{\partial \hat{F}^j}{\partial x^i}(\hat{p})=0 
 \quad \forall i,j
 $$
 
@@ -264,14 +264,47 @@ Proof: Follow the definition of isomorphism.
 
 ### 3-3
 $T(M\times N)\cong TM\times TN$.
-Proof: Consider the diffeomorphism $dF:T(M\times N)\to TM\times TN$,
+Proof: Consider the diffeomorphism $F:T(M\times N)\to TM\times TN$,
 $$
-dF((a,b),(v,w))=((a,v),(b,w)).
+F((a,b),(v,w))=((a,v),(b,w)).
 $$
 
 ### 3-4
 $T\mathbb{S}^1\cong \mathbb{S}^1\times \mathbb{R}$.
-Proof:
+Proof:Embedding map: $\iota:\mathbb{S}^1\to \mathbb{R}^2$, for $p\in \mathbb{S}^1$, we denote $p$ by the representation $\iota(p)=(x_p,y_p)$.
+For $p=(x_p,y_p)$, let $J_p:= \gamma_p'(p)$, where $\gamma_p(t)=(\cos t\cdot x_p-\sin  t\cdot y_p,\sin t\cdot x_p+\cos t\cdot y_p)$. 
+Then $J_p\in T_p\mathbb{S}^1$ and clearly $J_p\neq 0$. 
+Since $\mathrm{dim}T_p\mathbb{S}^1=1$, for any $v \in \mathbb{S}^1$, there exists unique $t_v\in \mathbb{R}$ such that $v=t_vJ_p$.
+Consider diffeomorphism $dF:T\mathbb{S}^1 \to \mathbb{S}^1\times \mathbb{R}$ satisfying
+$$
+dF(p,v)=(p,t_v).
+$$
+
+### 3-5
+$K=\{(x,y): \mathrm{max}(|x|,|y|)=1\}$. 
+Show that  there is no diffeomorphism $F:\mathbb{R}^2\to \mathbb{R}^2$ s.t. $F(\mathbb{S}^1)=K$.
+### 3-5
+$K=\{(x,y): \mathrm{max}(|x|,|y|)=1\}$. 
+Show that there is no diffeomorphism $F:\mathbb{R}^2\to \mathbb{R}^2$ s.t. $F(\mathbb{S}^1)=K$.
+Proof: consider the point $p=(1,1)\in K$, $l_1=\{(t,1):-1\le t\le 1\}$, $l_2=\{(1,t):-1\le t\le 1\}$,
+and $\gamma:(-1,1)\to \mathbb{S}^1$ such that $\gamma(t)=F^{-1}(t+1,1)$ when $-1< t\le 0$; $\gamma(t)=F^{-1}(1,1-t)$ when $0<t<1$.
+Each piece of $\gamma$ is smooth, being $F^{-1}$ composed with an affine parametrization of $l_1$ resp. $l_2$, and lies in $\mathbb{S}^1$ since $F^{-1}(K)=\mathbb{S}^1$. Let $q=\gamma(0)$. The one-sided velocities at $0$ are $v_-=d(F^{-1})_p(1,0)$ and $v_+=d(F^{-1})_p(0,-1)$, linearly independent because $d(F^{-1})_p$ is an isomorphism. But for $r(x,y)=x^2+y^2-1$ we have $r\circ\gamma\equiv 0$ on each side, so $dr_q(v_\pm)=0$, i.e. $v_\pm\in T_q\mathbb{S}^1=\ker dr_q$, contradicting $\dim T_q\mathbb{S}^1=1$.
+
+### 3-6
+Consider $\mathbb{S}^3$ as the unit sphere in $\mathbb{C}^2$ under the usual identification $\mathbb{C}^2\leftrightarrow \mathbb{R}^4$.
+For each $z=(z^1,z^2)\in \mathbb{S}^3$, define a curve $\gamma_z:\mathbb{R}\to \mathbb{S}^3$ by $\gamma_z(t)=(e^{it}z^1,e^{it}z^2)$.
+Show that $\gamma_z$ is a smooth curve whose velocity is never zero.
+Proof: Suppose, for the sake of contradiction, that there exists some $z=(z^1,z^2)$ and $t_0$, that $\gamma_z'(t_0)=0$.
+Since $z=(z^1,z^2)\in \mathbb{S}^3$, either $z^1\neq 0$ or $z^2\neq 0$.
+WLOG, suppose $z^1\neq 0$ and $\mathrm{Re}(e^{it_0}z^1)\neq 0$.
+Let $f:\mathbb{S}^3\to \mathbb{R}: f(z,w)=\mathrm{Im}(z)$ then $f$ is a smooth function. In this case
+$$
+(f\circ \gamma)'(t_0)=\frac{d(\mathrm{Im}(e^{it}z^1))}{dt}(t_0)=\mathrm{Re}(e^{it_0}z^1)\neq 0.
+$$
+Contradiction! Therefore the proposition holds.
+
+### 3-7
+
 
 
 
